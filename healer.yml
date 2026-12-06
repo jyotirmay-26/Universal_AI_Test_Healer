@@ -1,0 +1,26 @@
+universal_ai_test_healer:
+  approval_mode: required
+  attempt_limit: 3
+  report_format: text
+  environment:
+    name: "production"
+    base_url: "https://www.tricentis.com"
+  tests:
+    module_path: "tests/"
+    page_objects_path: "pages/"
+    config_file: "pytest.ini"
+  healing:
+    fix_type_priority:
+      - "locator_update"
+      - "wait_adjustment"
+      - "config_adjustment"
+    avoid_modifying:
+      - "assertions"
+      - "expected_responses"
+      - "security_validations"
+      - "business_logic"
+  reporting:
+    include_passed: true
+    include_root_causes: true
+    include_modified_files: true
+    include_unresolved: true
