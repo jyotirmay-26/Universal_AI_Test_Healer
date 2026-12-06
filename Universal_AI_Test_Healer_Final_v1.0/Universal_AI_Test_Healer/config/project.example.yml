@@ -1,0 +1,15 @@
+# Copy to config/project.yml inside this healer package and fill using your actual project.
+# Null/empty values are intentionally unset. Do not invent or store secrets.
+project:
+  name: null
+  target_root: "." # Relative to the current automation repository root
+  framework: auto
+  python_executable: null # Existing venv interpreter; auto-detect if unset
+  runner: auto
+  test_command: null # Use the project's documented command, not an arbitrary shell command
+  test_target: null # Test file or node ID
+  test_environment: null # Confirm an isolated/local test environment before executing tests
+  automation_paths: [] # Identify test-owned paths during preflight
+  protected_paths: [] # List extra project-specific paths forbidden to edit
+  evidence_paths: [] # Existing logs, traces or reports; redact when reporting
+  regression_targets: []

@@ -1,0 +1,83 @@
+// Copy to target automation repo root as Jenkinsfile, or merge stages into yours.
+// Run only trusted revisions on an isolated, pre-provisioned test worker.
+pipeline {
+    agent any
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        timeout(time: 40, unit: 'MINUTES')
+        timestamps()
+    }
+    parameters {
+        booleanParam(name: 'CONFIRM_TEST_ENVIRONMENT', defaultValue: false, description: 'Confirm isolated test environment and safe test scope')
+        booleanParam(name: 'RUN_AI_ANALYSIS', defaultValue: false, description: 'Authorize sending reviewed test evidence to the selected AI provider')
+        choice(name: 'HEALER_PROVIDER', choices: ['openai', 'anthropic', 'gemini'], description: 'AI provider for report-only diagnosis')
+        string(name: 'HEALER_MODEL', defaultValue: '', description: 'Model identifier available to your API account')
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                deleteDir() // Dedicated disposable Jenkins checkout; no stale reports.
+                checkout scm
+            }
+        }
+        stage('Execute existing tests') {
+            steps {
+                script {
+                    if (!params.CONFIRM_TEST_ENVIRONMENT) {
+                        error('Test environment not confirmed. No test execution.')
+                    }
+                    // Use your pre-provisioned environment. Change these fixed
+                    // commands to .venv/bin/python / .venv\\Scripts\\python.exe if required.
+                    env.HEALER_TEST_EXIT = (isUnix()
+                        ? sh(script: 'python3 Universal_AI_Test_Healer/ci/run_ci.py test --confirm-test-env', returnStatus: true)
+                        : bat(script: '@echo off\r\npython Universal_AI_Test_Healer\\ci\\run_ci.py test --confirm-test-env', returnStatus: true)).toString()
+                }
+            }
+        }
+        stage('AI failure diagnosis (report only)') {
+            when {
+                expression { params.RUN_AI_ANALYSIS && env.HEALER_TEST_EXIT == '1' }
+            }
+            steps {
+                script {
+                    def ids = [openai: 'healer-openai-api-key', anthropic: 'healer-anthropic-api-key', gemini: 'healer-gemini-api-key']
+                    if (!params.HEALER_MODEL?.trim()) {
+                        echo 'No model configured. Local failure report retained.'
+                    } else {
+                        // API credential is scoped only to the analysis stage.
+                        try {
+                            withCredentials([string(credentialsId: ids[params.HEALER_PROVIDER], variable: 'HEALER_API_KEY')]) {
+                                withEnv(["HEALER_PROVIDER=${params.HEALER_PROVIDER}", "HEALER_MODEL=${params.HEALER_MODEL}"]) {
+                                    def rc = isUnix()
+                                        ? sh(script: 'set +x\npython3 Universal_AI_Test_Healer/ci/run_ci.py analyze --authorize-external-ai', returnStatus: true)
+                                        : bat(script: '@echo off\r\npython Universal_AI_Test_Healer\\ci\\run_ci.py analyze --authorize-external-ai', returnStatus: true)
+                                    if (rc != 0) { echo 'AI diagnosis unavailable; inspect the local failure report.' }
+                                }
+                            }
+                        } catch (org.jenkinsci.plugins.workflow.steps.FlowInterruptedException interrupted) {
+                            throw interrupted
+                        } catch (Exception ignored) {
+                            echo 'AI credential or execution unavailable; original failure preserved.'
+                        }
+                    }
+                }
+            }
+        }
+        stage('Enforce original quality gate') {
+            steps {
+                script {
+                    if (env.HEALER_TEST_EXIT != '0') {
+                        error("Original tests did not pass (exit ${env.HEALER_TEST_EXIT}). Review report; approve a fix separately and rerun CI.")
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            junit testResults: 'healer-ci-results/junit.xml', allowEmptyResults: true
+            archiveArtifacts artifacts: 'healer-ci-results/junit.xml,healer-ci-results/healing-report.md,healer-ci-results/summary.json', allowEmptyArchive: true, onlyIfSuccessful: false
+        }
+    }
+}

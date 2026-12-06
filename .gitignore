@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv*/
+
+# Test artifacts
+test_run.log
+test_output.txt
+test_results.txt
+test_run*.txt
+test_final*.txt
+all_tests.txt
+reports/
+healer-ci-results/
+framework_extracted/
+*.zip

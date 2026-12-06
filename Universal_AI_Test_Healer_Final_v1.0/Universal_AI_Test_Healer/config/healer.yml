@@ -1,0 +1,38 @@
+# Prompt policy interpreted by the AI coding agent; no executable loader.
+version: "1.0"
+execution:
+  mode: APPROVAL_REQUIRED # REPORT_ONLY or APPROVAL_REQUIRED
+  local_test_only: true
+  max_targeted_test_runs: 3 # Diagnostic + verification attempts per failure; unsafe reruns prohibited
+  max_patch_cycles: 1
+  test_timeout_seconds: 300
+  require_confirmed_test_environment: true
+  require_explicit_patch_approval: true
+  allow_dependency_installation: false
+  allow_ci_execution: false # Interactive local agent only; CI wrapper has its own report-only policy
+  allow_git_commit_or_push: false
+  allow_report_file_without_request: false
+frameworks:
+  selenium_python: true
+  playwright_python_sync: true
+  playwright_python_async: true
+  pytest: true
+  unittest: true
+  requests_rest_api: true
+safety:
+  preserve_assertions: true
+  preserve_expected_status_codes_and_schema: true
+  preserve_test_intent: true
+  application_source_edits: false
+  production_environment: false
+  blind_retries: false
+  forced_ui_actions: false
+  skip_or_xfail_to_hide_failure: false
+  secret_disclosure: false
+  replay_unsafe_requests: false
+reporting:
+  format: markdown
+  output_directory: healer-reports
+  redact_sensitive_values: true
+  include_original_failure: true
+  include_patch_and_verification: true

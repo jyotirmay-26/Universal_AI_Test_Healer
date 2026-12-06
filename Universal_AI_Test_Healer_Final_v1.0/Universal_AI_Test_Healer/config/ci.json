@@ -1,0 +1,9 @@
+{
+  "pytest_args": ["-q"],
+  "test_timeout_seconds": 900,
+  "analysis_timeout_seconds": 90,
+  "max_failed_tests": 12,
+  "max_failure_chars": 1500,
+  "share_failure_details": false,
+  "approved_context_files": []
+}
