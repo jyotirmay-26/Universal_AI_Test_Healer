@@ -52,7 +52,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest tests/ -v --browser chromium
 ```
 
-Windows CMD and Git Bash commands, workflow configuration, line-by-line options, and CI troubleshooting are in the [SDET CI/CD runbook](SDET_CI_CD_GitHub_Actions_Guide.md).
+Windows CMD and Git Bash commands, workflow configuration, line-by-line options, and CI troubleshooting are in the [SDET CI/CD runbook](Universal_AI_Test_Healer_Final_v1.0/SDET_CI_CD_GitHub_Actions_Guide.md).
 
 Useful focused test commands (from `tricentis_smoke/`):
 
@@ -79,12 +79,12 @@ The [smoke-test workflow](.github/workflows/smoke-tests.yml) starts on pushes, p
 python -m pytest tests/ -v --browser chromium
 ```
 
-The pytest exit code determines the check result. The workflow uploads the timestamped HTML report and test log for diagnosis; it does not run the AI healer. Read the [SDET CI/CD runbook](SDET_CI_CD_GitHub_Actions_Guide.md) for branch protection, all workflow options with line numbers, and shell commands for different environments.
+The pytest exit code determines the check result. The workflow uploads the timestamped HTML report and test log for diagnosis; it does not run the AI healer. Read the [SDET CI/CD runbook](Universal_AI_Test_Healer_Final_v1.0/SDET_CI_CD_GitHub_Actions_Guide.md) for branch protection, all workflow options with line numbers, and shell commands for different environments.
 
 ## Reports and deliverables
 
 Pytest writes timestamped HTML reports to the repository-root `reports/` directory. The report includes screenshots, captured logs, and failure details. The workspace keeps the three most recent HTML reports.
 
-- [SDET CI/CD runbook](SDET_CI_CD_GitHub_Actions_Guide.md)
+- [SDET CI/CD runbook](Universal_AI_Test_Healer_Final_v1.0/SDET_CI_CD_GitHub_Actions_Guide.md)
 - [SDET CI/CD presentation](SDET_CI_CD_GitHub_Actions.pptx)
 - [Healing report](healing_report.txt)

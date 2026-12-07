@@ -4,15 +4,51 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv*/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
 
-# Test artifacts
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Test artifacts (generated during test execution)
 test_run.log
 test_output.txt
 test_results.txt
 test_run*.txt
 test_final*.txt
 all_tests.txt
+
+# Test result directories (binary/UTF-8 encoded files causing collection issues)
+smoke_test_results/
+
+# Report directories
 reports/
 healer-ci-results/
-framework_extracted/
-*.zip
+
+# Generated test and coverage data
+allure-results/
+test-results/
+playwright-report/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generated report packs and static Allure output (recreate locally; do not commit)
+/qa-release-reports/
+/allure-report/

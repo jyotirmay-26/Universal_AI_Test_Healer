@@ -4,7 +4,7 @@ This runbook explains how to configure, run, and maintain the Tricentis smoke-te
 
 ## 1. What runs automatically
 
-The workflow is [`.github/workflows/smoke-tests.yml`](.github/workflows/smoke-tests.yml).
+The workflow is [`.github/workflows/smoke-tests.yml`](../.github/workflows/smoke-tests.yml).
 
 - Every push to any branch triggers the workflow because `push:` has no branch filter.
 - Pull requests trigger it through `pull_request:`.

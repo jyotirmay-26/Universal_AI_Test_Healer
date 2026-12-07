@@ -1,0 +1,504 @@
+{
+  "project": "Illustrative industrial web application",
+  "release": "v2.4.0",
+  "build": "SAMPLE",
+  "run_id": "SAMPLE",
+  "environment": "SAMPLE",
+  "report_date": "SAMPLE",
+  "state": "SAMPLE DATA",
+  "reports": {
+    "01": {
+      "kpis": [
+        "200",
+        "180",
+        "94.7%"
+      ],
+      "metrics": [
+        {
+          "label": "Passed",
+          "value": 180
+        },
+        {
+          "label": "Failed",
+          "value": 10
+        },
+        {
+          "label": "Blocked",
+          "value": 5
+        },
+        {
+          "label": "Not run",
+          "value": 5
+        }
+      ],
+      "rows": [
+        [
+          "Critical / high defects",
+          "0 open",
+          "0",
+          "Met"
+        ],
+        [
+          "Pass rate",
+          ">= 95%",
+          "94.7%",
+          "Not met"
+        ],
+        [
+          "Requirement coverage",
+          "100%",
+          "100%",
+          "Met"
+        ],
+        [
+          "Performance p95",
+          "<= 500 ms",
+          "420 ms",
+          "Met"
+        ]
+      ],
+      "decision": "HOLD: resolve failed and blocked tests, complete pending execution and reassess exit criteria.",
+      "evidence": "Illustrative data from the supplied template; not release evidence.",
+      "unit": ""
+    },
+    "02": {
+      "kpis": [
+        5,
+        5,
+        "100%"
+      ],
+      "metrics": [
+        {
+          "label": "Login",
+          "value": 30
+        },
+        {
+          "label": "RBAC",
+          "value": 40
+        },
+        {
+          "label": "Dashboard",
+          "value": 50
+        },
+        {
+          "label": "Configuration",
+          "value": 45
+        },
+        {
+          "label": "Reporting",
+          "value": 35
+        }
+      ],
+      "rows": [
+        [
+          "R01 Login",
+          "TC001-030",
+          30,
+          "30 / 0 / 0 / 0"
+        ],
+        [
+          "R02 RBAC",
+          "TC031-070",
+          40,
+          "38 / 2 / 0 / 0"
+        ],
+        [
+          "R03 Dashboard",
+          "TC071-120",
+          50,
+          "46 / 2 / 2 / 0"
+        ],
+        [
+          "R04 Configuration",
+          "TC121-165",
+          45,
+          "39 / 4 / 2 / 0"
+        ],
+        [
+          "R05 Reporting",
+          "TC166-200",
+          35,
+          "27 / 2 / 1 / 5"
+        ]
+      ],
+      "decision": "All requirements are mapped; mapping coverage does not imply successful validation.",
+      "evidence": "Illustrative data from the supplied template; not release evidence.",
+      "unit": ""
+    },
+    "03": {
+      "kpis": [
+        30,
+        24,
+        6
+      ],
+      "metrics": [
+        {
+          "label": "Critical open",
+          "value": 0
+        },
+        {
+          "label": "High open",
+          "value": 0
+        },
+        {
+          "label": "Medium open",
+          "value": 4
+        },
+        {
+          "label": "Low open",
+          "value": 2
+        }
+      ],
+      "rows": [
+        [
+          "BUG-021",
+          "Medium",
+          "Dashboard refresh",
+          "Open / UI"
+        ],
+        [
+          "BUG-022",
+          "Medium",
+          "Export formatting",
+          "Open / API"
+        ],
+        [
+          "BUG-023",
+          "Medium",
+          "Config validation",
+          "Open / API"
+        ],
+        [
+          "BUG-024",
+          "Medium",
+          "RBAC message",
+          "Open / UI"
+        ],
+        [
+          "BUG-025 / 026",
+          "Low",
+          "Cosmetic issues",
+          "Open / UI"
+        ]
+      ],
+      "decision": "No critical or high defects open. Medium defects require disposition before release.",
+      "evidence": "Illustrative data from the supplied template; not release evidence.",
+      "unit": ""
+    },
+    "04": {
+      "kpis": [
+        190,
+        5,
+        5
+      ],
+      "metrics": [
+        {
+          "label": "UI passed",
+          "value": 85
+        },
+        {
+          "label": "API passed",
+          "value": 65
+        },
+        {
+          "label": "DB passed",
+          "value": 30
+        }
+      ],
+      "rows": [
+        [
+          "UI",
+          100,
+          85,
+          5,
+          5,
+          5
+        ],
+        [
+          "API",
+          70,
+          65,
+          5,
+          0,
+          0
+        ],
+        [
+          "Database",
+          30,
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          "Total",
+          200,
+          180,
+          10,
+          5,
+          5
+        ]
+      ],
+      "decision": "Execution completion = 190/200 = 95%; pass rate = 180/190 = 94.7%. Blocked tests are excluded from executed count.",
+      "evidence": "Illustrative data from the supplied template; not release evidence.",
+      "unit": ""
+    },
+    "05": {
+      "kpis": [
+        20,
+        18,
+        2
+      ],
+      "metrics": [
+        {
+          "label": "Accepted",
+          "value": 18
+        },
+        {
+          "label": "Pending",
+          "value": 2
+        }
+      ],
+      "rows": [
+        [
+          "Login and access",
+          "Accepted",
+          "Business owner / pending signature"
+        ],
+        [
+          "Dashboard KPI",
+          "Accepted",
+          "Product owner / pending signature"
+        ],
+        [
+          "Configuration",
+          "Pending",
+          "Business owner / pending"
+        ],
+        [
+          "Reporting",
+          "Pending",
+          "Product owner / pending"
+        ]
+      ],
+      "decision": "UAT approval: PENDING. Business owner signature: __________  Date: __________",
+      "evidence": "Illustrative data from the supplied template; not release evidence.",
+      "unit": ""
+    },
+    "06": {
+      "kpis": [
+        "2.4.0",
+        5,
+        6
+      ],
+      "metrics": [
+        {
+          "label": "Features",
+          "value": 2
+        },
+        {
+          "label": "Improvements",
+          "value": 2
+        },
+        {
+          "label": "Fixes",
+          "value": 1
+        }
+      ],
+      "rows": [
+        [
+          "Feature",
+          "RBAC permissions",
+          "R02"
+        ],
+        [
+          "Feature",
+          "KPI dashboard",
+          "R03"
+        ],
+        [
+          "Improvement",
+          "Configuration workflow",
+          "R04"
+        ],
+        [
+          "Improvement",
+          "Report export",
+          "R05"
+        ],
+        [
+          "Fix",
+          "Login validation",
+          "R01"
+        ]
+      ],
+      "decision": "Draft only - deployment not approved. Rollback: restore previous validated build and follow the approved database rollback plan.",
+      "evidence": "Illustrative data from the supplied template; not release evidence.",
+      "unit": ""
+    },
+    "07": {
+      "kpis": [
+        "150/200",
+        "82%",
+        "71%"
+      ],
+      "metrics": [
+        {
+          "label": "UI automation",
+          "value": 70
+        },
+        {
+          "label": "API automation",
+          "value": 85.7
+        },
+        {
+          "label": "DB automation",
+          "value": 66.7
+        },
+        {
+          "label": "Line coverage",
+          "value": 82
+        },
+        {
+          "label": "Branch coverage",
+          "value": 71
+        }
+      ],
+      "rows": [
+        [
+          "UI",
+          100,
+          70,
+          "70%"
+        ],
+        [
+          "API",
+          70,
+          60,
+          "85.7%"
+        ],
+        [
+          "DB",
+          30,
+          20,
+          "66.7%"
+        ],
+        [
+          "Total",
+          200,
+          150,
+          "75%"
+        ]
+      ],
+      "decision": "Automation coverage = automated/planned for this sample. Line and branch coverage are illustrative instrumented application-code metrics, not inferred from test counts.",
+      "evidence": "Illustrative data from the supplied template; not release evidence.",
+      "unit": "%",
+      "scale_max": 100
+    },
+    "08": {
+      "kpis": [
+        4,
+        2,
+        0
+      ],
+      "metrics": [
+        {
+          "label": "R1 Regression",
+          "value": 20
+        },
+        {
+          "label": "R2 UAT",
+          "value": 16
+        },
+        {
+          "label": "R3 Export",
+          "value": 9
+        },
+        {
+          "label": "R4 Environment",
+          "value": 6
+        }
+      ],
+      "rows": [
+        [
+          "R1 Failed regression",
+          "4 x 5 = 20",
+          "Fix and rerun",
+          "QA / Dev"
+        ],
+        [
+          "R2 UAT pending",
+          "4 x 4 = 16",
+          "Complete UAT",
+          "Product"
+        ],
+        [
+          "R3 Export defects",
+          "3 x 3 = 9",
+          "Retest export",
+          "API lead"
+        ],
+        [
+          "R4 Environment",
+          "2 x 3 = 6",
+          "Monitor stability",
+          "DevOps"
+        ]
+      ],
+      "decision": "High risks remain open (sample high threshold >= 15). Release decision requires mitigation or documented authorized risk acceptance.",
+      "evidence": "Illustrative data from the supplied template; not release evidence.",
+      "unit": "",
+      "scale_max": 25
+    },
+    "09": {
+      "kpis": [
+        500,
+        "420 ms",
+        "0.4%"
+      ],
+      "metrics": [
+        {
+          "label": "100 users",
+          "value": 180
+        },
+        {
+          "label": "250 users",
+          "value": 280
+        },
+        {
+          "label": "500 users",
+          "value": 420
+        }
+      ],
+      "rows": [
+        [
+          100,
+          180,
+          80,
+          "0.1%"
+        ],
+        [
+          250,
+          280,
+          190,
+          "0.2%"
+        ],
+        [
+          500,
+          420,
+          350,
+          "0.4%"
+        ],
+        [
+          "SLA at 500",
+          "<= 500",
+          ">= 300",
+          "< 1%"
+        ]
+      ],
+      "decision": "PASS for the sample 500-user load scenario. Endurance and stress tests are not represented; no broader capacity claim is made.",
+      "evidence": "Illustrative data from the supplied template; not release evidence.",
+      "unit": " ms"
+    }
+  }
+}

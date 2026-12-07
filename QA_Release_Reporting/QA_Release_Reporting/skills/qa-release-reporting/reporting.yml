@@ -1,0 +1,47 @@
+# Prompt configuration; interpreted by the AI coding agent, not an executable runner.
+version: "1.2"
+mode: REPORT_ONLY
+output:
+  directory: qa-release-reports
+  partition_by: [release, build, run_id]
+  format: pdf
+  pdf_layout: templates/layout.json
+  pdf_renderer: render_reports.py
+  combined_pdf: true
+  markdown_companions: true
+  data_file: report_data.json
+  pdf_subdirectory: pdf
+  sample_data_allowed: false
+  csv_matrices: true
+  evidence_manifest: true
+  preserve_previous_runs: true
+  percent_decimal_places: 1
+reports:
+  test_summary: true
+  requirement_traceability: true
+  defect_summary: true
+  test_execution: true
+  uat_sign_off: true
+  release_notes: true
+  automation_code_coverage: true
+  risk_mitigation: true
+  performance_load: true
+evidence:
+  require_source_references: true
+  separate_baseline_and_rerun: true
+  separate_builds_and_environments: true
+  missing_data_status: NOT AVAILABLE
+  unexecuted_activity_status: NOT TESTED
+  redact_sensitive_data: true
+release_gates:
+  use_existing_approved_criteria: true
+  missing_criteria: NOT DEFINED
+  unknown_mandatory_gate: REVIEW_REQUIRED
+  require_recorded_approval: true
+safety:
+  modify_tests_or_app: false
+  execute_tests_by_default: false
+  execute_scanners_or_load_tests_by_default: false
+  send_email: false
+  auto_approve_release: false
+  external_uploads: false

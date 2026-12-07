@@ -42,7 +42,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest tests/ -v --browser chromium
 ```
 
-For Windows CMD, Git Bash, and additional CI/CD setup instructions, see the [SDET CI/CD runbook](../SDET_CI_CD_GitHub_Actions_Guide.md).
+For Windows CMD, Git Bash, and additional CI/CD setup instructions, see the [SDET CI/CD runbook](../Universal_AI_Test_Healer_Final_v1.0/SDET_CI_CD_GitHub_Actions_Guide.md).
 
 Focused runs:
 
