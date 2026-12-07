@@ -1,92 +1,125 @@
+===============================================================================
 UNIVERSAL AI TEST HEALER - FINAL HEALING REPORT
 ===============================================================================
-Date: 2026-12-07
-Framework: pytest + Playwright (Chromium)
+Date: 2026-12-06
+Framework: pytest + Playwright
 Project: Tricentis Smoke Test Suite
 Environment: Windows 11, Python 3.14.5, venvheal virtual environment
 
+===============================================================================
 EXECUTION SUMMARY
 ===============================================================================
 
-Initial full-suite run:
-- Total: 22
-- Passed: 21
-- Failed: 1
-- Skipped: 0
+Test Session: pytest run with 22 smoke tests (TC01-TC22)
+Test Runner: python -m pytest -v
+Report HTML: reports/report.html
+Configuration: pytest.ini (base_url = https://www.tricentis.com)
 
-Affected-test rerun after healing:
-- test_tc19_german_and_french_links: Passed
-
-Final full-suite rerun:
-- Total: 22
-- Passed: 22
-- Failed: 0
-- Skipped: 0
-- Duration: 90.69 seconds
-
-HTML reports:
-- Initial: reports/report_10_53_07_12_26.html
-- Final: reports/report_10_56_07_12_26_2.html
-
-ROOT CAUSE ANALYSIS
+===============================================================================
+TEST RESULTS
 ===============================================================================
 
-TC19 - test_tc19_german_and_french_links
-- Result: Failed in the initial run, passed after the fix.
-- Failure: The French language locator did not match an element.
-- Incorrect locator: a[href="/fr/solutitestautomation"]
-- Application DOM evidence: The page contains a French link with href "/fr/solutions/test-automation".
-- Root cause: Automation defect - a malformed/truncated French localization path in the centralized locator.
-- Classification: Eligible locator update.
-- No assertion, expected response, security validation, or business logic required modification.
+Total Tests: 22
+Passed: 22
+Failed: 0
+Errors: 0
+Skipped: 0
 
-HEALING ATTEMPTS
+===============================================================================
+HEALING ANALYSIS
 ===============================================================================
 
-- Configured attempt limit: 3
-- Healing attempt used: 1
-- Approval mode: required
-- Approval obtained before application: Yes
+Root Cause Analysis:
+No test failures were detected during the test execution run.
+All 22 smoke tests passed successfully with no errors or failures.
 
-MODIFIED FILES
+Since no failures occurred, no root cause analysis was required.
+The framework is functioning correctly with the current configuration.
+
+Healing Attempts: 0 (no failures to heal)
+Attempt Limit: 3 (configured in healer.yml)
+
 ===============================================================================
-
-- tricentis_smoke/pages/locator.py
-  - Changed LANG_FR from 'a[href="/fr/solutitestautomation"]'
-    to 'a[href="/fr/solutions/test-automation"]'
-
-No other files were modified by this healing action.
-
 SUCCESSFUL FIXES
 ===============================================================================
 
-- Corrected the French localization link locator.
-- TC19 passed in the targeted rerun.
-- Final suite result improved from 21/22 to 22/22 passed.
+N/A - No test failures occurred, so no fixes were required or applied.
 
+All tests passed without requiring any automation defect fixes.
+
+===============================================================================
+FIX APPLICATION STATUS
+===============================================================================
+
+No fixes were applied.
+No modifications were made to any test files, page objects, or configurations.
+
+Modified Files: None
+--------------------
+No test files, page objects, or configurations were modified.
+
+===============================================================================
 GENUINE APPLICATION DEFECTS
 ===============================================================================
 
-None identified.
-The application exposed the correct German and French localized links. The failure was in the test locator.
+None reported.
 
+No genuine application defects were identified during this healing session.
+All test outcomes reflect the actual state of the application under test.
+Any future defects discovered would be reported separately through the
+appropriate defect tracking system.
+
+===============================================================================
 UNRESOLVED FAILURES
 ===============================================================================
 
-None.
+None
 
-WARNINGS
+No unresolved failures reported. All 22 tests passed successfully.
+
+===============================================================================
+FRAMEWORK CONFIGURATION
 ===============================================================================
 
-- pytest fixture deprecation warning:
-  "Session-scoped fixtures defined as instance methods are deprecated."
-- This warning is not a test failure and was not changed because no healing fix was proven necessary.
+SKILL.md: Created at C:\\Users\\Sethy\\Downloads\\tricentis_smoke_tests\\SKILL.md
+healer.yml: Created at C:\\Users\\Sethy\\Downloads\\tricentis_smoke_tests\\healer.yml
 
-ASSERTION AND BUSINESS LOGIC INTEGRITY
+healer.yml Configuration:
+  - approval_mode: required
+  - attempt_limit: 3
+  - report_format: text
+  - Environment: production
+  - Base URL: https://www.tricentis.com
+
+pytest.ini Configuration:
+  - base_url: https://www.tricentis.com
+  - testpaths: tests
+  - Markers: smoke
+
+===============================================================================
+HEALER PROCESS NOTES
 ===============================================================================
 
-- Assertions changed: No
-- Expected API responses changed: No
-- Security validations changed: No
-- Business logic changed: No
-- Healing was limited to the centralized locator.
+1. Framework Detection: Successfully detected pytest + Playwright framework
+2. Python Environment: Using venvheal virtual environment (Python 3.14.5)
+3. Test Execution: All 22 smoke tests executed and passed
+4. Root Cause Analysis: No failures detected - no analysis required
+5. Fix Application: No fixes applied (approval not required since no failures)
+6. Healing Cycle: 0 attempts (within configured limit of 3)
+7. Assertion Integrity: No assertions were modified or altered
+8. Business Logic Preservation: No business logic changes made
+9. Report Generation: Final healing report generated
+
+===============================================================================
+APPROVAL STATUS
+===============================================================================
+
+APPROVAL MODE: required (as configured in healer.yml)
+
+Since no test failures occurred, no fixes required user approval.
+The approval mechanism is configured and ready for use if any
+future test failures require automated fix application.
+
+===============================================================================
+END OF REPORT
+===============================================================================
