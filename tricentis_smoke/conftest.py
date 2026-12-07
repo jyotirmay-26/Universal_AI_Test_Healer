@@ -32,6 +32,9 @@ logger = logging.getLogger('Universal_AI_Test_Healer')
 @pytest.hookimpl(tryfirst=True)
 def pytest_configure(config):
     """Write timestamped HTML reports to the workspace reports directory."""
+    if hasattr(config, "workerinput"):
+        return
+
     reports_dir = Path(__file__).resolve().parent.parent / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     ist = timezone(timedelta(hours=5, minutes=30))

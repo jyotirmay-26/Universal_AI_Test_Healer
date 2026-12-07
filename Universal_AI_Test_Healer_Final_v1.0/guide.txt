@@ -1,0 +1,58 @@
+# Universal AI Test Healer Configuration Guide
+
+## Fresh Project Setup Steps
+
+1. **Install Dependencies**
+   - Install Python 3.8+
+   - Install Playwright: `playwright install`
+   - Install test packages: `pip install pytest pytest-html`
+
+2. **Project Structure**
+   - Create directories: `pages/`, `tests/`, `reports/`, `configs/`
+   - Ensure `__init__.py` files exist for Python packages
+
+3. **Healer Configuration**
+   - Locate `healer.yml` in the Universal AI Test Healer package
+   - Copy to your project's `config/` directory
+   - Review and adjust execution mode: `APPROVAL_REQUIRED` or `REPORT_ONLY`
+
+4. **Framework Setup**
+   - Enable supported frameworks in `healer.yml`:
+     - `playwright_python_sync: true`
+     - `pytest: true`
+   - Disable unused frameworks to speed up analysis
+
+5. **Test Page Configuration**
+   - Review `pages/test_automation_page.py`
+   - Ensure `PATH` variable points to correct base URL
+   - The PATH should match your test environment URL
+
+6. **Safety Verification**
+   - Confirm all safety settings are enabled:
+     - `preserve_assertions: true`
+     - `preserve_test_intent: true`
+     - `application_source_edits: false`
+   - Verify `mode: REPORT_ONLY` for initial setup
+
+7. **Initial Test Run**
+   - Run `pytest -v -s` to verify tests execute
+   - Fix any infrastructure issues before enabling healing
+
+8. **Healer Activation**
+   - Run tests again - healer activates automatically
+   - Review output and reports generated
+   - Switch to `APPROVAL_REQUIRED` mode after initial review
+
+## Key Configuration Points
+
+- **Healer Mode**: Start with `REPORT_ONLY`, switch to `APPROVAL_REQUIRED` after review
+- **Safety Rules**: Never alter assertions, expected values, or business logic
+- **Patch Approval**: In `APPROVAL_REQUIRED` mode, explicit approval required before changes
+- **Report Location**: Reports generated in `healer-reports/` directory (configurable)
+
+## Post-Setup
+
+- Regular test runs with healer activated
+- Review and approve patches as needed
+- Update configuration as project evolves
+- Keep safety rules enforced throughout project lifecycle
