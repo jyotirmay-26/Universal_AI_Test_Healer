@@ -39,6 +39,6 @@ jobs:
         with:
           name: tricentis-smoke-report
           path: |
-            tricentis_smoke/reports/report.html
+            reports/report_*.html
             tricentis_smoke/test_run.log
           if-no-files-found: warn
