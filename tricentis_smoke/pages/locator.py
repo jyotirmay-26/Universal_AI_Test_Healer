@@ -35,7 +35,7 @@ class Locator:
 
     # --- Localization ---
     LANG_DE = ("css", 'a[href="/de/solutions/test-automation"]')
-    LANG_FR = ("css", 'a[href="/fr/solutitestautomation"]')
+    LANG_FR = ("css", 'a[href="/fr/solutions/test-automation"]')
 
     # --- Social Media ---
     TWITTER = ("css", 'a[href="https://www.x.com/tricentis"]')
